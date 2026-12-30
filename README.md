@@ -37,7 +37,7 @@ You can go from 11.0.2 up to 11.3.8 without a breaking change that btbump can se
 Python 3.10 or newer, no dependencies. You do not need bittensor installed.
 
 ```bash
-git clone <this repository> && cd btbump
+git clone https://github.com/kimlonh/btbump && cd btbump
 pip install .
 
 btbump check                               # your pin -> the newest release on PyPI
@@ -66,7 +66,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: OWNER/btbump@main
+      - uses: kimlonh/btbump@main
 ```
 
 It compares the pin on the base branch with the pin in the pull request, annotates the affected
