@@ -32,7 +32,7 @@ maintain.
 
 ## Go to market
 
-1. **Who:** maintainers of subnets, validators and tools that depend on `bittensor`. Many already get
+1. **Who:** maintainers of subnets, validators and tools that depend on `bittensor`. Several already get
    automatic Dependabot pull requests for it.
 2. **How they find it:** publish to PyPI and the GitHub Marketplace, then offer the Action to active
    subnets whose upgrade pull requests are open.
