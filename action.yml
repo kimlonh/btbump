@@ -1,0 +1,28 @@
+name: btbump
+description: Which of your call sites does this bittensor SDK upgrade break or change?
+inputs:
+  path:
+    description: Directory to check
+    default: "."
+  base-ref:
+    description: Git ref to read the current version from
+    default: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '' }}
+  fail-on:
+    description: break, warn or never
+    default: break
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        CHECK_PATH: ${{ inputs.path }}
+        BASE_REF: ${{ inputs.base-ref }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        args=(check "$CHECK_PATH" --format github --fail-on "$FAIL_ON" --summary "$GITHUB_STEP_SUMMARY")
+        if [ -n "$BASE_REF" ]; then args+=(--base-ref "$BASE_REF"); fi
+        PYTHONPATH="$ACTION_PATH/src" python -m btbump "${args[@]}"

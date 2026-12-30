@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "btbump"
+version = "0.1.0"
+description = "Before you bump the bittensor SDK: which of YOUR call sites change behaviour or break?"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+btbump = "btbump.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/btbump"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: downloads bittensor wheels from PyPI"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501", "B019", "B905"]
