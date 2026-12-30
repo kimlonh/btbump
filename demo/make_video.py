@@ -102,8 +102,14 @@ title("How it works", ["It compares the two wheels from PyPI, and follows your c
 title("Checked against the real SDKs", ["2,355 signatures compared with inspect.signature: 0 differences.",
                                         "11.0.0 to 11.3.18: 119 of 119 broken calls found in 2,940 random calls,",
                                         "with 0 false alarms."], 8)  # fmt: skip
-title("Use it on every upgrade pull request", ["CLI and GitHub Action. Python 3.10+, no dependencies, MIT.",
-                                               "Next: publish to PyPI, then offer the Action to active subnets."], 7)  # fmt: skip
+title("Who it is for", ["Maintainers of subnets, validators and tools that depend on bittensor.",
+                        "Go to market: publish on PyPI and the GitHub Marketplace,",
+                        "then offer the Action to active subnets with an upgrade pull request open.",
+                        "Later: a paid service that watches many repositories for each new release.",
+                        "First goal: ten subnet repositories running it."], 13)  # fmt: skip
+title("btbump", ["CLI and GitHub Action. Python 3.10+, no dependencies, MIT.",
+                 "github.com/kimlonh/btbump",
+                 "Built during the hackathon with an AI assistant (Claude)."], 6)  # fmt: skip
 
 with tempfile.TemporaryDirectory() as folder:
     entries = []

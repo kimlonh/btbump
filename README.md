@@ -32,6 +32,8 @@ $ btbump trace examples
 You can go from 11.0.2 up to 11.3.8 without a breaking change that btbump can see.
 ```
 
+[Watch the demo (1:42)](demo/btbump-demo.mp4)
+
 ## Install and use
 
 Python 3.10 or newer, no dependencies. You do not need bittensor installed.
